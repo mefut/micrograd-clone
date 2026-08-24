@@ -1,48 +1,30 @@
 # Micrograd Clone
 
-A lightweight, scalar-valued automatic differentiation engine and neural network library built from scratch in Python. This project is an independent implementation based on [Andrej Karpathy's micrograd](https://github.com/karpathy/micrograd).
+A compact, scalar-valued automatic differentiation engine and neural network library built from scratch in Python. This project is based on [Andrej Karpathy's micrograd] (https://github.com/karpathy/micrograd).
+His [micrograd video] (https://www.youtube.com/watch?v=VMj-3S1tku0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=2) demonstrates the fundamental aspects of training a neural network. It strips away padding for efficiency and complex training methods, leaving only the core principles. This approach provides an excellent opportunity to grasp what's happening under the hood
 
-## Features
+## Overview
 
-* **Autograd Engine**: Implements backpropagation over a dynamically built directed acyclic graph (DAG).
-* **Operations**: Supports addition, subtraction, multiplication, division, power, exp, and tanh.
-* **Neural Network API**: Includes `Neuron`, `Layer`, and `MLP` classes to build neural networks.
-* **Visualization**: Generates visual representations of computational graphs using Graphviz.
+Micrograd implements the core mathematical operations required to build and train neural networks under the hood:
 
-## Example Usage
+* **Scalar-valued Autograd Engine:** Dynamically builds computational Directed Acyclic Graphs (DAGs) over individual scalar operations (adds, multiplies, powers, `tanh`, etc.).
+* **Backpropagation:** Computes partial derivatives by recursively applying the calculus chain rule backwards through the graph using a topographically sorted node order.
+* **Neural Network Modules:** High-level `Neuron`, `Layer`, and `MLP` classes featuring a PyTorch-like API.
+* **Graph Visualization:** Built-in integration with `Graphviz` to render computational graphs showing values and gradients at each node.
 
-Train a 3-layer MLP on a simple classification dataset using gradient descent.
+---
 
-```python
-from engine import Value
-from nn import MLP
+## Technical Breakdown
 
-# Initialize a Neural Network (3 inputs, two hidden layers of 4, 1 output)
-model = MLP(3, [4, 4, 1])
+### 1. The Core `Value` Object
+The foundational building block wraps a scalar number (`data`) and tracks its gradient (`grad`). Operations on `Value` instances remember their parent nodes (`_prev`) and construct backward closures (`_backward`) to compute gradients during backpropagation.
 
-xs = [
-    [2.0, 3.0, 1.0],
-    [3.0, -1.0, 0.5],
-    [0.5, 1.0, 1.0],
-    [1.0, 1.0, -1.0]
-]
-ys = [1.0, -1.0, -1.0, 1.0]
+### 2. Backpropagation & Topological Sort
+To calculate gradients in the correct order, `loss.backward()` orders nodes using a **Topological Sort**. This guarantees that for every dependency, a node's children process their gradients before the node itself.
 
-for k in range(20):
-    # Forward pass
-    ypred = [model(x) for x in xs]
-    loss = sum((yout - ygt)**2 for ygt, yout in zip(ys, ypred))
-    
-    # zero_grad()
-    for p in model.parameters():
-        p.grad = 0.0
-        
-    # Backward pass
-    loss.backward()
-    
-    # Gradient descent update
-    for p in model.parameters():
-        p.data -= 0.05 * p.grad
-        
-    print(f"Epoch {k} | Loss: {loss.data:.4f}")
-    ```
+### 3. Neural Network Architecture
+* **`Neuron`**: Computes the dot product of inputs ($x$) and weights ($w$), adds a bias ($b$), and applies a non-linear activation function ($\tanh$).
+* **`Layer`**: A collection of independent `Neuron` instances processing the same input in parallel.
+* **`MLP`**: Chaining multiple `Layer` instances together to route inputs sequentially through hidden layers to an output.
+
+---
