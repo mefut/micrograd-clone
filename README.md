@@ -1,7 +1,7 @@
 # Micrograd Clone
 
-A compact, scalar-valued automatic differentiation engine and neural network library built from scratch in Python. This project is based on [Andrej Karpathy's micrograd] (https://github.com/karpathy/micrograd).
-His [micrograd video] (https://www.youtube.com/watch?v=VMj-3S1tku0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=2) demonstrates the fundamental aspects of training a neural network. It strips away padding for efficiency and complex training methods, leaving only the core principles. This approach provides an excellent opportunity to grasp what's happening under the hood
+A compact, scalar-valued automatic differentiation engine and neural network library built from scratch in Python. This project is based on [Andrej Karpathy's micrograd](https://github.com/karpathy/micrograd).
+His [micrograd video](https://www.youtube.com/watch?v=VMj-3S1tku0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=2) demonstrates the fundamental aspects of training a neural network. It strips away padding for efficiency and complex training methods, leaving only the core principles. This approach provides an excellent opportunity to grasp what's happening under the hood
 
 ## Overview
 
